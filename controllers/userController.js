@@ -2,8 +2,15 @@
 const User = require("../models/User");
 // Ajouter un utilisateur (admin uniquement)
 exports.ajouterUtilisateur = async (req, res) => {
-try {
-const nouvelUser = new User(req.body);
+
+try { const { nom, prenom, email, mdp, image } = req.body;
+const nouvelUser = new User({
+nom,
+prenom,
+email,
+mdp,
+image: req.file ? req.file.filename : null
+});
 await nouvelUser.save();
 res.status(201).json(nouvelUser);
 } catch (err) {
